@@ -1,0 +1,23 @@
+<div class="contenedor">
+  <h1>Catálogo y Votación de Videojuegos</h1>
+
+  <app-juego-form (juegoAgregado)="recibirJuego($event)"></app-juego-form>
+
+  <hr />
+
+  <div class="lista-juegos">
+    <div class="tarjeta" *ngFor="let juego of juegos$ | async">
+      <div>
+        <h3>{{ juego.titulo }}</h3>
+        <span class="badge">{{ juego.genero }}</span>
+      </div>
+
+      <div class="acciones">
+        <span class="contador">Votos: {{ juego.votos }}</span>
+        <button type="button" (click)="sumarVoto(juego.id)">+1</button>
+        <button type="button" (click)="restarVoto(juego.id)">-1</button>
+        <button type="button" class="btn-borrar" (click)="borrar(juego.id)">Eliminar</button>
+      </div>
+    </div>
+  </div>
+</div>

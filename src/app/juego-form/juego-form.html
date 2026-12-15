@@ -1,0 +1,24 @@
+<form [formGroup]="formJuego" (ngSubmit)="guardar()" class="form-caja">
+  <div class="campo">
+    <label for="titulo">Título del videojuego:</label>
+    <input id="titulo" type="text" formControlName="titulo" placeholder="Ej. Elden Ring" />
+
+    <small class="error" *ngIf="formJuego.get('titulo')?.touched && formJuego.get('titulo')?.hasError('required')">
+      Debes ingresar el título del juego.
+    </small>
+    <small class="error" *ngIf="formJuego.get('titulo')?.touched && formJuego.get('titulo')?.hasError('minCaracteres')">
+      El título debe tener al menos 3 caracteres.
+    </small>
+  </div>
+
+  <div class="campo">
+    <label for="genero">Género:</label>
+    <input id="genero" type="text" formControlName="genero" placeholder="Ej. RPG, Acción" />
+
+    <small class="error" *ngIf="formJuego.get('genero')?.touched && formJuego.get('genero')?.hasError('required')">
+      El género es obligatorio.
+    </small>
+  </div>
+
+  <button type="submit" [disabled]="formJuego.invalid">Agregar a la lista</button>
+</form>
